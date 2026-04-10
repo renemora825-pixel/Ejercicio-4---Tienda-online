@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Online</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <h1>Tienda Online Funcional</h1>
+            <p>Productos disponibles, carrito persistente y comprobante PDF profesional.</p>
+        </header>
+
+        <div class="layout">
+            <section class="catalog">
+                <div class="catalog-header">
+                    <h2>Productos</h2>
+                    <input id="searchInput" type="text" placeholder="Buscar producto por nombre...">
+                </div>
+                <div id="productList" class="product-grid"></div>
+            </section>
+
+            <aside class="sidebar">
+                <div class="cart-header">
+                    <h2>Carrito</h2>
+                    <button id="clearCart" class="button secondary">Vaciar carrito</button>
+                </div>
+                <div class="cart-list-wrapper">
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Cant.</th>
+                                <th>Subtotal</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="cartBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="totals">
+                    <div>
+                        <span>Subtotal:</span>
+                        <strong id="cartSubtotal">₲0.00</strong>
+                    </div>
+                    <div>
+                        <span>IVA 10%:</span>
+                        <strong id="cartTax">₲0.00</strong>
+                    </div>
+                    <div class="total-row">
+                        <span>Total:</span>
+                        <strong id="cartTotal">₲0.00</strong>
+                    </div>
+                </div>
+
+                <button id="generatePdf" class="button primary">Generar comprobante PDF</button>
+                <div id="message" class="message"></div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
